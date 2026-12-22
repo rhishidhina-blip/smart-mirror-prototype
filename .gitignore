@@ -1,0 +1,8 @@
+# Local runtimes and generated data
+/.omx/
+/.omx-state-locks/
+/.omx-state-locks.identity.json
+/.mirror-data/
+/web/dist/
+__pycache__/
+*.pyc

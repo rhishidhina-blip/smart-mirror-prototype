@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "intel-i5-10500t",
+  "hardware": {
+    "total_ram_gb": 9.0,
+    "unified_memory": false,
+    "ddr_bandwidth_gbps": 32
+  }
+}

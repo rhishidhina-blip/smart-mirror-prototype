@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A quieter view of your day. A local smart mirror prototype.">
+  <title>still. — Smart mirror</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M9 20h14' stroke='%237fe8cf' stroke-width='3'/%3E%3Ccircle cx='16' cy='12' r='2' fill='%237fe8cf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body>
+  <main id="mirror" class="mirror" data-distance="medium" data-mode="ambient" aria-label="Smart mirror dashboard">
+    <header class="top-bar">
+      <a class="brand" href="/" aria-label="still. mirror home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2v5m0 14v5M2 14h5m14 0h5M5.5 5.5 9 9m10 10 3.5 3.5m0-17L19 9M9 19l-3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2.4" fill="currentColor"/>
+        </svg>
+        <span>still<span class="accent">.</span></span>
+        <span class="brand-descriptor">MIRROR<span> / </span>01</span>
+      </a>
+      <div class="top-meta">
+        <span id="demo-flag" class="demo-flag" hidden>DEMO DATA</span>
+        <span class="mode-indicator"><span class="status-dot"></span><span id="active-mode">AMBIENT</span></span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <section class="widget clock" id="clock" aria-label="Clock">
+        <span class="eyebrow clock-caption"><span class="status-dot"></span> LOCAL TIME</span>
+        <div class="clock-reading"><time class="clock-time" id="clock-time">--:--</time><span class="meridiem" id="clock-period"></span></div>
+        <time class="clock-date" id="clock-date"></time>
+      </section>
+      <section class="widget weather" id="weather" aria-label="Weather"></section>
+      <section class="widget calendar panel" id="calendar" aria-label="Calendar"></section>
+      <section class="widget tasks panel" id="tasks" aria-label="Tasks"></section>
+      <section class="widget deadlines panel" id="deadlines" aria-label="Deadlines"></section>
+      <section class="widget briefing panel" id="briefing" aria-label="Daily briefing"></section>
+      <section class="assistant" id="assistant" aria-label="Local assistant" data-phase="idle">
+        <div class="assistant-output" id="assistant-output" hidden>
+          <p class="transcript" id="transcript"></p>
+          <p class="response" id="assistant-response"></p>
+        </div>
+        <div class="assistant-bar">
+          <button type="button" id="mic-button" class="mic-button" aria-label="Start listening" title="Talk to still. [V]">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3 0h6"/></svg>
+          </button>
+          <canvas id="waveform" width="216" height="38" role="img" aria-label="Audio waveform"></canvas>
+          <button type="button" id="keyboard-button" class="glyph-button" aria-label="Type to assistant" title="Type to assistant">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01m3.3 0h.01m3.3 0h.01m3.3 0h.01M8 14h8"/></svg>
+          </button>
+        </div>
+        <p id="assistant-caption" class="eyebrow assistant-caption" role="status">LOCAL ASSISTANT <span> / </span> READY</p>
+        <form id="assistant-form" hidden>
+          <label class="sr-only" for="assistant-input">Ask the assistant</label>
+          <input id="assistant-input" type="text" autocomplete="off" maxlength="1000" placeholder="Ask about your day…">
+          <button type="submit" title="Send" aria-label="Send message">↑</button>
+        </form>
+        <p class="metrics" id="assistant-metrics" hidden></p>
+      </section>
+    </div>
+
+    <footer class="control-bar">
+      <div class="mode-controls">
+        <span class="control-caption">MODE</span>
+        <div class="segments" role="group" aria-label="Display mode" id="mode-buttons">
+          <button data-mode-target="auto" title="Automatic context">Auto</button>
+          <button data-mode-target="ambient">Ambient</button>
+          <button data-mode-target="morning">Morning</button>
+          <button data-mode-target="productivity">Productivity</button>
+          <button data-mode-target="assistant">Assistant</button>
+        </div>
+      </div>
+      <div class="distance-controls">
+        <span class="control-caption">VIEW DISTANCE</span>
+        <label class="sr-only" for="distance-slider">View distance (near, medium, far)</label>
+        <input id="distance-slider" type="range" min="0" max="100" step="1" value="50">
+        <output for="distance-slider" id="distance-label">Medium</output>
+      </div>
+      <a id="settings-link" class="settings-link" href="/settings">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+        Settings
+      </a>
+    </footer>
+  </main>
+
+  <main id="settings" class="settings" hidden>
+    <header class="settings-header">
+      <a href="/" id="mirror-link" class="control-caption">← BACK TO MIRROR</a>
+      <span class="eyebrow"><span class="status-dot"></span> MIRROR / 01</span>
+    </header>
+    <div class="settings-hero">
+      <p class="eyebrow accent">LOCAL CONFIGURATION</p>
+      <h1>Make it yours<span class="accent">.</span></h1>
+      <p>Choose what the mirror reveals and how it appears.</p>
+    </div>
+    <div class="settings-grid" id="settings-content"></div>
+    <p id="settings-status" role="status"></p>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

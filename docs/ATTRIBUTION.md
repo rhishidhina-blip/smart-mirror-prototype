@@ -1,0 +1,17 @@
+# Research and attribution
+
+## Reference implementations
+
+| Reference | P0 reuse and license boundary |
+| --- | --- |
+| [Luma](https://github.com/rhishidhina-blip/Luma_RyzeHackathon) | Inspected the local checkout at `873feb7c0fb7e0f30ec24efaa29f436a4576ffae`, particularly `ryze/local_services.py`, `ryze/llm_transport.py`, the example runtime configuration, and [dependency/model notes](https://github.com/rhishidhina-blip/Luma_RyzeHackathon/blob/873feb7c0fb7e0f30ec24efaa29f436a4576ffae/docs/LICENSES.md). Smart Mirror reuses the already-installed tools and models, and adapts the subprocess boundaries, resident llama.cpp server and prompt caching patterns. No blanket Luma project license was found at the inspected commit, so no source text or assets were copied. |
+| [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) | The edge-anchored display, [provider/rendering separation](https://github.com/MagicMirrorOrg/MagicMirror-Documentation/blob/master/module-development/weather-provider.md) and [bounded upcoming events](https://github.com/MagicMirrorOrg/MagicMirror-Documentation/blob/master/modules/calendar.md#configuration-options) informed the independent implementation. Upstream is [MIT](https://github.com/MagicMirrorOrg/MagicMirror/blob/master/LICENSE.md); no code copied. |
+| [Reflect](https://github.com/Concept-Bytes/Reflect) | Reference for the separate mirror/configuration surfaces and registry. Its [license section](https://github.com/Concept-Bytes/Reflect#license) does not establish a broad redistribution grant; no code or assets copied. |
+| [Glance](https://github.com/glanceapp/glance) | Reference for column widgets and a [cached, normalized weather provider](https://github.com/glanceapp/glance/blob/main/internal/glance/widget-weather.go). Upstream is [AGPL-3.0](https://github.com/glanceapp/glance/blob/main/LICENSE); no code or assets copied. |
+
+## Runtime and data credits
+
+- **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/LICENSE) (MIT); [Qwen Team's Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) and [Unsloth's Q4_K_M GGUF conversion](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF) (Apache-2.0 per their model cards).
+- **Recognition:** [whisper.cpp](https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE) and [OpenAI Whisper code and weights](https://github.com/openai/whisper#license) (MIT); uses the local multilingual base checkpoint.
+- **Synthesis:** [OHF-Voice Piper](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md) (GPL-3.0-or-later for the engine). The local [Lessac medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/medium/MODEL_CARD) has distinct training-data provenance and Blizzard research terms. Keep exact upstream notices and do not assume the engine grant covers the voice or generated audio. This source-only prototype does not bundle third-party binaries, model weights or generated audio.
+- **Weather data:** [Open-Meteo](https://open-meteo.com/) via its [Forecast API](https://open-meteo.com/en/docs), data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([provider attribution rules](https://open-meteo.com/en/licence)). This app selects and renames fields, maps weather codes to labels and rounds temperatures for display. The free endpoint is subject to Open-Meteo's [noncommercial service terms](https://open-meteo.com/en/terms).

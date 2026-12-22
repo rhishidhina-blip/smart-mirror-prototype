@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "intel-n100",
+  "hardware": {
+    "total_ram_gb": 9.0,
+    "unified_memory": false,
+    "ddr_bandwidth_gbps": 20
+  }
+}
